@@ -1,0 +1,68 @@
+#!/usr/bin/env bash
+# Auto-move watcher — moves epstein-graph from 00-QUEUE to 00-WORKBENCH when all downloads quiesce.
+# Runs as detached nohup process, survives Claude Code session restart.
+set -u
+
+SRC=/home/user/RAID/Development/Projects/portfolio/00-QUEUE/epstein-graph
+DST_PARENT=/home/user/RAID/Development/Projects/portfolio/00-WORKBENCH
+DST=$DST_PARENT/epstein-graph
+LOG=$SRC/logs/auto-move.log
+MARKER_READY=$DST/.ready-for-resume
+
+mkdir -p "$DST_PARENT"
+mkdir -p "$SRC/logs"
+
+echo "[$(date -Is)] Watcher PID $$ starting. SRC=$SRC DST=$DST" >> "$LOG"
+
+# Wait until no aria2c / gdown / transmission processes running
+# Require 3 consecutive 60s checks of "no download procs" before moving (stability margin)
+STABLE=0
+REQUIRED_STABLE=3
+while true; do
+  ac=$(pgrep -c -x aria2c 2>/dev/null || echo 0)
+  gc=$(pgrep -c -x gdown 2>/dev/null || echo 0)
+  tc=$(pgrep -cf "transmission-cli" 2>/dev/null || echo 0)
+  total=$((ac + gc + tc))
+
+  if [[ $total -eq 0 ]]; then
+    STABLE=$((STABLE + 1))
+    echo "[$(date -Is)] No downloads running (stable=$STABLE/$REQUIRED_STABLE)" >> "$LOG"
+    if [[ $STABLE -ge $REQUIRED_STABLE ]]; then
+      break
+    fi
+  else
+    if [[ $STABLE -ne 0 ]]; then
+      echo "[$(date -Is)] Download resumed (aria2c=$ac gdown=$gc transmission=$tc) — resetting stability" >> "$LOG"
+    else
+      echo "[$(date -Is)] Waiting: aria2c=$ac gdown=$gc transmission=$tc" >> "$LOG"
+    fi
+    STABLE=0
+  fi
+  sleep 60
+done
+
+echo "[$(date -Is)] === All downloads complete. Preparing move. ===" >> "$LOG"
+
+# Snapshot final sizes before move
+du -sh "$SRC/raw/"* 2>/dev/null >> "$LOG"
+TOTAL_BYTES=$(du -sb "$SRC" 2>/dev/null | awk '{print $1}')
+echo "[$(date -Is)] Total corpus bytes: $TOTAL_BYTES" >> "$LOG"
+
+# Bail if destination already exists
+if [[ -d "$DST" ]]; then
+  echo "[$(date -Is)] FATAL: Destination $DST already exists. Aborting." >> "$LOG"
+  exit 1
+fi
+
+# Perform move (atomic on same ZFS filesystem)
+if mv "$SRC" "$DST"; then
+  echo "[$(date -Is)] MV OK — corpus now at $DST" >> "$LOG"
+else
+  echo "[$(date -Is)] MV FAILED — SRC still at $SRC" >> "$LOG"
+  exit 1
+fi
+
+# Marker files
+date -Is > "$MARKER_READY"
+echo "$DST" > "$MARKER_READY"
+echo "[$(date -Is)] Watcher complete. Marker at $MARKER_READY" >> "$DST/logs/auto-move.log"

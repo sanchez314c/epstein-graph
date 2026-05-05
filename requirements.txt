@@ -1,0 +1,52 @@
+# Epstein Graph — Python ML/NLP pipeline dependencies
+# Install: python3 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt
+
+# Core data
+requests==2.31.0
+pymupdf==1.24.9
+tqdm==4.66.5
+
+# NLP base
+spacy==3.7.5
+# fetch: python -m spacy download en_core_web_trf
+
+# Transformers + legal-domain models
+torch==2.4.0
+transformers==4.44.0
+sentence-transformers==3.0.1
+accelerate==0.33.0
+
+# Coreference resolution
+# Note: fastcoref has its own embedded spaCy pipeline
+fastcoref==2.1.6
+
+# Relation extraction (REBEL model via HF)
+# accessed via transformers pipeline, no separate pkg
+
+# Entity resolution / dedup
+dedupe==2.0.23
+rapidfuzz==3.9.6
+
+# Graph storage
+neo4j==5.23.1
+networkx==3.3
+
+# Vector search
+qdrant-client==1.11.1
+# OR: pgvector via psycopg[binary]
+psycopg[binary]==3.2.1
+
+# Text splitting
+langchain-text-splitters==0.2.2
+
+# OCR verification (not the OCR tool itself — use ocrmypdf CLI)
+# shell: apt-get install ocrmypdf tesseract-ocr unpaper
+
+# Provenance / hashing
+# (stdlib hashlib + uuid suffice)
+
+# JSON validation
+jsonschema==4.23.0
+
+# Testing
+pytest==8.3.2

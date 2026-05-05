@@ -1,0 +1,312 @@
+# Epstein Graph — Source Registry
+# Every known public source. Priority 1 = fetch first.
+
+sources:
+
+  # ======== TIER 1: AGGREGATE CORPORA ========
+
+  - id: ddosecrets-2026-02-11
+    priority: 1
+    category: aggregate
+    description: DDoSecrets full aggregate (DOJ + Oversight + courts + FBI + Interpol + emails). 2026-02-11 drop.
+    magnet: "magnet:?xt=urn:btih:49bcd017c54ceca713008c45e6236008e95aa28a&dn=Epstein%20files%202026-02-11&xl=424281871552&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce"
+    size_bytes: 424281871552
+    method: aria2c-magnet
+    dest: raw/ddosecrets
+
+  - id: rhowardstone-research-data
+    priority: 1
+    category: pre-built-graph
+    description: Pre-extracted 606-entity graph, 2302 relationships, 38955 captioned images, 39588 redaction-reconstructed pages
+    git: https://github.com/rhowardstone/Epstein-research-data.git
+    method: git-clone
+    dest: raw/github-mirrors/rhowardstone-research-data
+
+  - id: yung-megafone-index
+    priority: 1
+    category: index
+    description: DOJ DS1-12 torrent magnets + SHA256 hashes + archive.org mirror URLs. Best DOJ bulk starting point.
+    git: https://github.com/yung-megafone/Epstein-Files.git
+    method: git-clone
+    dest: raw/github-mirrors/yung-megafone-index
+
+  - id: elderemo-full-index
+    priority: 2
+    category: index
+    description: HuggingFace dataset + Drive of raw gov files. Covers Nov 20k Oversight + DOJ Dec 2025 + FBI + CBP + A/V.
+    git: https://github.com/theelderemo/FULL_EPSTEIN_INDEX.git
+    method: git-clone
+    dest: raw/github-mirrors/elderemo-full-index
+
+  # ======== TIER 2: DOJ DATASETS (Archive.org mirrors) ========
+  # DOJ pulled bulk ZIPs from justice.gov on 2026-02-06; use Archive.org or torrents.
+
+  - id: doj-ds1
+    priority: 2
+    category: doj
+    url: https://archive.org/download/data-set-1/DataSet%201.zip
+    size_bytes: 1320000000
+    method: aria2c-http
+    dest: raw/doj/ds1
+
+  - id: doj-ds2
+    priority: 2
+    category: doj
+    url: https://archive.org/download/data-set-2/DataSet%202.zip
+    size_bytes: 660000000
+    method: aria2c-http
+    dest: raw/doj/ds2
+
+  - id: doj-ds3
+    priority: 2
+    category: doj
+    url: https://archive.org/download/data-set-3/DataSet%203.zip
+    size_bytes: 624000000
+    method: aria2c-http
+    dest: raw/doj/ds3
+
+  - id: doj-ds4
+    priority: 2
+    category: doj
+    url: https://archive.org/download/data-set-4/DataSet%204.zip
+    method: aria2c-http
+    dest: raw/doj/ds4
+
+  - id: doj-ds5
+    priority: 2
+    category: doj
+    url: https://archive.org/download/data-set-5/DataSet%205.zip
+    method: aria2c-http
+    dest: raw/doj/ds5
+
+  - id: doj-ds6
+    priority: 2
+    category: doj
+    url: https://archive.org/download/data-set-6/DataSet%206.zip
+    method: aria2c-http
+    dest: raw/doj/ds6
+
+  - id: doj-ds7
+    priority: 2
+    category: doj
+    url: https://archive.org/download/data-set-7/DataSet%207.zip
+    method: aria2c-http
+    dest: raw/doj/ds7
+
+  - id: doj-ds8
+    priority: 2
+    category: doj
+    archive_details: https://archive.org/details/data-set-8
+    method: aria2c-http-resolve
+    dest: raw/doj/ds8
+
+  - id: doj-ds9-11-jan2026
+    priority: 2
+    category: doj
+    archive_details: https://archive.org/details/epstein-doj-datasets-9-11-jan2026
+    size_bytes: 309000000000
+    description: DS9-11 (Jan 30 2026 release) — ~181GB+78GB+27GB
+    method: aria2c-http-resolve
+    dest: raw/doj/ds9-11
+
+  - id: doj-ds10
+    priority: 2
+    category: doj
+    url: https://archive.org/download/data-set-10/DataSet%2010.zip
+    method: aria2c-http
+    dest: raw/doj/ds10
+
+  - id: doj-ds12
+    priority: 2
+    category: doj
+    archive_details: https://archive.org/details/data-set-12_202601
+    method: aria2c-http-resolve
+    dest: raw/doj/ds12
+
+  # ======== TIER 2: HOUSE OVERSIGHT (Google Drive + Dropbox) ========
+
+  - id: oversight-sep02-doj-33k
+    priority: 2
+    category: house-oversight
+    drive_folder: https://drive.google.com/drive/folders/1TrGxDGQLDLZu1vvvZDBAh-e7wN3y6Hoz
+    description: DOJ 33,295 pages via Oversight (Sep 2 2025)
+    method: gdown-folder
+    dest: raw/house-oversight/sep02-doj-33k
+
+  - id: oversight-sep08-estate1
+    priority: 2
+    category: house-oversight
+    drive_folder: https://drive.google.com/drive/folders/1ZSVpXEhI7gKI0zatJdYe6QhKJ5pjUo4b
+    dropbox: https://dropbox.com/scl/fo/azl4abiwwixtvezmz0617/ANVZACgh4aPQ-TcxCKi0FDw?rlkey=aqg68si6y246f2b15kro9zmqh&dl=1
+    method: gdown-folder
+    dest: raw/house-oversight/sep08-estate1
+
+  - id: oversight-sep16-estate2
+    priority: 2
+    category: house-oversight
+    drive_folder: https://drive.google.com/drive/folders/1r6gWcwWkLgGSVPBks0y1-smB8x-RaKzc
+    dropbox: https://dropbox.com/scl/fo/5425dqjl2xnxxzugi78nq/APDZH1PThH3lJ8zXetTwAt8?rlkey=lhkjlt8wedtfs9vtnlcsdo3zu&dl=1
+    method: gdown-folder
+    dest: raw/house-oversight/sep16-estate2
+
+  - id: oversight-oct17-additional
+    priority: 2
+    category: house-oversight
+    drive_folder: https://drive.google.com/drive/folders/1Nc-qWHpGWrkUJ7_DO0o2-Ss_tVAfGasR
+    dropbox: https://dropbox.com/scl/fo/0v5e8o2ahrk1yf99ez3nc/AKLC5bE2YueVlLo4jLuu8Yc?rlkey=g7yti0a3tl2uykt4atjtdy2v2&dl=1
+    method: gdown-folder
+    dest: raw/house-oversight/oct17-additional
+
+  - id: oversight-nov12-estate-20k
+    priority: 2
+    category: house-oversight
+    drive_folder: https://drive.google.com/drive/folders/1hTNH5woIRio578onLGElkTWofUSWRoH_
+    dropbox: https://dropbox.com/scl/fo/9bq6uj0pnycpa4gxqiuzs/ABBA-BoYUAT7627MBeLiVYg?rlkey=3s6ggcjihou9nt8srsn2qt1n7&dl=1
+    description: Nov 12 2025 — 20,000 pages Estate release
+    method: gdown-folder
+    dest: raw/house-oversight/nov12-estate-20k
+
+  - id: oversight-acosta-transcript
+    priority: 3
+    category: house-oversight
+    url: https://oversight.house.gov/wp-content/uploads/2025/09/Barr-Transcript.pdf
+    method: aria2c-http-ua
+    dest: raw/house-oversight/transcripts
+
+  # ======== TIER 3: COURTLISTENER DOCKETS ========
+  # Requires API key. Script uses CL_TOKEN env var.
+
+  - id: cl-giuffre-maxwell
+    priority: 3
+    category: courtlistener
+    cl_docket_id: 4355835
+    case: Giuffre v. Maxwell 1:15-cv-07433 SDNY (unsealed Jan 2024)
+    method: courtlistener-api
+    dest: raw/courtlistener/giuffre-maxwell
+
+  - id: cl-usvi-jpm
+    priority: 3
+    category: courtlistener
+    cl_docket_id: 66683865
+    case: USVI v. JPMorgan 1:22-cv-10904 SDNY
+    method: courtlistener-api
+    dest: raw/courtlistener/usvi-jpm
+
+  - id: cl-doe-jpm
+    priority: 3
+    category: courtlistener
+    cl_docket_id: 65894178
+    case: Doe 1 v. JPMorgan 1:22-cv-10019 SDNY
+    method: courtlistener-api
+    dest: raw/courtlistener/doe-jpm
+
+  - id: cl-us-maxwell-criminal
+    priority: 3
+    category: courtlistener
+    cl_docket_id: 17318376
+    case: US v. Maxwell 1:20-cr-00330 SDNY
+    method: courtlistener-api
+    dest: raw/courtlistener/us-maxwell-cr
+
+  - id: cl-us-maxwell-appeal
+    priority: 3
+    category: courtlistener
+    cl_docket_id: 66672526
+    case: US v. Maxwell 22-1426 CA2
+    method: courtlistener-api
+    dest: raw/courtlistener/us-maxwell-appeal
+
+  - id: cl-us-epstein-criminal
+    priority: 3
+    category: courtlistener
+    cl_docket_id: 15887848
+    case: US v. Epstein 1:19-cr-00490 SDNY (terminated Aug 2019)
+    method: courtlistener-api
+    dest: raw/courtlistener/us-epstein-cr
+
+  - id: cl-us-epstein-appeal
+    priority: 3
+    category: courtlistener
+    cl_docket_id: 66802439
+    case: US v. Epstein 19-2221 CA2
+    method: courtlistener-api
+    dest: raw/courtlistener/us-epstein-appeal
+
+  # ======== TIER 3: FBI VAULT (Archive.org mirror) ========
+
+  - id: fbi-vault-mirror
+    priority: 3
+    category: fbi-vault
+    archive_details: https://archive.org/details/jeffrey-epstein-FBI-vault-files
+    description: Full FBI Vault 22-parts mirror
+    method: aria2c-http-resolve
+    dest: raw/fbi-vault
+
+  # ======== TIER 4: DIRECT PDFS ========
+
+  - id: flight-logs-unredacted
+    priority: 4
+    category: flight-logs
+    url: https://ia801606.us.archive.org/30/items/epstein-flight-logs-unredacted_202304/EPSTEIN%20FLIGHT%20LOGS%20UNREDACTED.pdf
+    method: aria2c-http
+    dest: raw/flight-logs
+
+  - id: flight-logs-nov2023
+    priority: 4
+    category: flight-logs
+    archive_details: https://archive.org/details/epstein-flight-logs-unredacted-17
+    method: aria2c-http-resolve
+    dest: raw/flight-logs
+
+  - id: black-book-unredacted
+    priority: 4
+    category: misc
+    url: https://archive.org/download/jeffrey-epstein-39s-little-black-book-unredacted/Jeffrey_Epstein39s_Little_Black_Book_unredacted.pdf
+    method: aria2c-http
+    dest: raw/misc
+
+  - id: db-nydfs-consent-order-2020
+    priority: 4
+    category: misc
+    url: https://www.dfs.ny.gov/system/files/documents/2020/07/ea20200706_deutsche_bank_consent_order.pdf
+    method: aria2c-http
+    dest: raw/misc
+
+  - id: wyden-jpmc-epstein-memo
+    priority: 4
+    category: misc
+    url: https://www.finance.senate.gov/imo/media/doc/memorandum_to_senator_wyden_on_jpmc-epstein_redactedpdf.pdf
+    method: aria2c-http
+    dest: raw/misc
+
+  - id: archive-epsteindocs
+    priority: 4
+    category: aggregate
+    archive_details: https://archive.org/details/epsteindocs
+    description: Curated 4.6GB core set (DOJ report, Maxwell depos, flight logs, Wexner, FBI reports, 2003 audio tapes)
+    method: aria2c-http-resolve
+    dest: raw/misc/archive-epsteindocs
+
+  - id: archive-j-epstein-files
+    priority: 4
+    category: aggregate
+    archive_details: https://archive.org/details/j-epstein-files
+    method: aria2c-http-resolve
+    dest: raw/misc/archive-j-epstein
+
+  - id: archive-jeffrey-epstein-files-full
+    priority: 4
+    category: aggregate
+    archive_details: https://archive.org/details/jeffrey-epstein-files-full
+    method: aria2c-http-resolve
+    dest: raw/misc/archive-full
+
+  # ======== TIER 5: GATED / MANUAL ========
+
+  - id: ddosecrets-emails-gated
+    priority: 5
+    category: emails
+    description: 18k additional unredacted emails — requires ticket at tickets.ddosecrets.org
+    url: https://tickets.ddosecrets.org/open.php
+    method: manual-ticket
+    dest: raw/ddosecrets-emails

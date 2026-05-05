@@ -1,0 +1,14 @@
+[Unit]
+Description=Epstein Files — FastAPI Backend
+After=network.target postgresql.service
+
+[Service]
+Type=simple
+WorkingDirectory=/home/user/RAID/Development/Projects/portfolio/00-WORKBENCH/epstein/epstein-graph
+EnvironmentFile=/home/user/RAID/Development/Projects/portfolio/00-WORKBENCH/epstein/epstein-graph/.env.local
+ExecStart=/home/user/RAID/Development/Projects/portfolio/00-WORKBENCH/epstein/epstein-graph/app_env/bin/uvicorn backend.main:app --host 0.0.0.0 --port 59917
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

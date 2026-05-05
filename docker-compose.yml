@@ -1,0 +1,9 @@
+services:
+  qdrant:
+    image: qdrant/qdrant:v1.11.0
+    container_name: epstein-qdrant
+    restart: unless-stopped
+    ports:
+      - "41146:6333"
+    volumes:
+      - ./data/qdrant:/qdrant/storage

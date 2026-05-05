@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Epstein Graph — Public-Interest Knowledge Graph</title>
+<link rel="stylesheet" href="src/style.css">
+<script src="https://cdn.jsdelivr.net/npm/cytoscape@3.28.1/dist/cytoscape.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/layout-base@2.0.1/layout-base.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/cose-base@2.2.0/cose-base.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/cytoscape-fcose@2.2.0/cytoscape-fcose.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0/dist/fuse.min.js"></script>
+</head>
+<body>
+
+<header>
+  <h1>Epstein Graph</h1>
+  <p class="tagline">Public-interest knowledge graph — cited from published records</p>
+  <div class="stats" id="stats"></div>
+</header>
+
+<div class="legal-banner">
+  All edges cite specific DOJ / court / congressional document numbers.
+  "Named in documents" ≠ accusation. Redactions preserved.
+  See <a href="#methodology">methodology</a>.
+</div>
+
+<main>
+  <aside class="sidebar">
+    <div class="search-box">
+      <input type="search" id="search" placeholder="Search people, orgs, shell companies…" autocomplete="off">
+      <div id="search-results"></div>
+    </div>
+
+    <div class="filters">
+      <label><input type="checkbox" class="type-filter" value="person" checked> Persons</label>
+      <label><input type="checkbox" class="type-filter" value="organization" checked> Organizations</label>
+      <label><input type="checkbox" class="type-filter" value="shell_company" checked> Shell companies</label>
+      <label><input type="checkbox" class="type-filter" value="location" checked> Locations</label>
+      <label><input type="checkbox" class="type-filter" value="aircraft" checked> Aircraft</label>
+
+      <hr>
+
+      <label>Min mentions: <span id="min-mentions-val">5</span>
+        <input type="range" id="min-mentions" min="0" max="500" value="5">
+      </label>
+      <label>Max nodes rendered: <span id="max-nodes-val">200</span>
+        <input type="range" id="max-nodes" min="50" max="1755" step="50" value="200">
+      </label>
+
+      <hr>
+
+      <fieldset>
+        <legend>Edge types</legend>
+        <label><input type="checkbox" class="edge-filter" value="traveled_with" checked> traveled_with</label>
+        <label><input type="checkbox" class="edge-filter" value="associated_with" checked> associated_with</label>
+        <label><input type="checkbox" class="edge-filter" value="communicated_with" checked> communicated_with</label>
+        <label><input type="checkbox" class="edge-filter" value="owned_by" checked> owned_by</label>
+        <label><input type="checkbox" class="edge-filter" value="victim_of" checked> victim_of</label>
+        <label><input type="checkbox" class="edge-filter" value="employed_by" checked> employed_by</label>
+        <label><input type="checkbox" class="edge-filter" value="represented_by" checked> represented_by</label>
+        <label><input type="checkbox" class="edge-filter" value="paid_by" checked> paid_by</label>
+      </fieldset>
+
+      <button id="reset-view">Reset view</button>
+    </div>
+  </aside>
+
+  <div id="cy"></div>
+
+  <aside class="details" id="details">
+    <p class="placeholder">Click a node or edge to see details and citations.</p>
+  </aside>
+</main>
+
+<footer>
+  <p>Data sources: DOJ Epstein releases (EFTA), House Oversight, CourtListener (RECAP),
+     FBI Vault, DDoSecrets aggregates. Secondary extraction from
+     <a href="https://github.com/rhowardstone/Epstein-research-data">rhowardstone/Epstein-research-data</a>.</p>
+  <p id="generated-at"></p>
+</footer>
+
+<script src="src/app.js"></script>
+</body>
+</html>

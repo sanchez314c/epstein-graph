@@ -1,0 +1,51 @@
+# Secrets
+.env.local
+.env.production
+.env.staging
+
+# Python
+.venv/
+app_env/
+*.pyc
+__pycache__/
+*.egg-info/
+dist/
+build/
+
+# Node
+web/node_modules/
+web/.next/
+
+# Data (large, runtime, or generated)
+data/
+raw/
+corpus/
+processed/
+graph/
+graph_resolved/
+manifest/*.jsonl
+
+# Logs
+logs/
+
+# Archives and backups
+archive/
+*.backup.*
+*.tar.gz
+*.tar.zst
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Test caches
+.pytest_cache/
+web/coverage/
+.coverage
+htmlcov/
