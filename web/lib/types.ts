@@ -9,8 +9,12 @@ export interface Entity {
   metadata: EntityMetadata;
   derivation: string;
   status: EntityStatus;
+  named_in_docs: boolean;
+  accused: boolean;
+  convicted: boolean;
   created_at: string;
   updated_at: string;
+  [key: string]: unknown;
 }
 
 export type EntityType =
@@ -40,12 +44,18 @@ export type RoleClassification =
   | "staff"
   | "unknown";
 
+export interface CentralityScores {
+  pagerank?: number;
+  betweenness?: number;
+  eigenvector?: number;
+}
+
 export interface EntityMetadata {
   birth?: string;
   death?: string;
   nationality?: string;
   role_classifications?: RoleClassification[];
-  centrality?: number;
+  centrality?: number | CentralityScores;
   named_in_docs?: boolean;
   accused?: boolean;
   convicted?: boolean;
@@ -192,9 +202,11 @@ export interface GraphEdge {
   id: string;
   source: string;
   target: string;
+  edge_type: string;
   label: string;
   confidence: number;
   derivation: EdgeDerivation;
+  [key: string]: unknown;
 }
 
 export interface TimelineData {

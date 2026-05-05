@@ -12,12 +12,12 @@ const mockEntity: Entity = {
   metadata: {
     nationality: "US",
     role_classifications: ["associate"],
-    named_in_docs: true,
-    accused: false,
-    convicted: false,
   },
   derivation: "persons_registry",
   status: "published",
+  named_in_docs: true,
+  accused: false,
+  convicted: false,
   created_at: "2024-01-01T00:00:00Z",
   updated_at: "2024-01-01T00:00:00Z",
 };

@@ -213,14 +213,14 @@ export async function searchLiteral(
   const data = await res.json();
   const chunks = data.chunks || data;
   return (Array.isArray(chunks) ? chunks : []).map(
-    (c: Record<string, unknown>, i: number) => ({
-      chunk_id: c.id ?? c.chunk_id ?? i,
-      document_id: c.document_id ?? "",
-      page: c.page ?? 0,
-      text: c.text ?? "",
-      score: c.score ?? 1.0,
-      entities: c.entities ?? [],
-      highlight: c.highlight,
+    (c: Record<string, unknown>, i: number): SearchResult => ({
+      chunk_id: Number(c.id ?? c.chunk_id ?? i),
+      document_id: String(c.document_id ?? ""),
+      page: Number(c.page ?? 0),
+      text: String(c.text ?? ""),
+      score: Number(c.score ?? 1.0),
+      entities: (c.entities ?? []) as string[],
+      highlight: c.highlight as string | undefined,
     })
   );
 }

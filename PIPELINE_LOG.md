@@ -42,10 +42,10 @@
 **Notes**: Removed: `stream_ask()` + `_SYSTEM_PROMPT_ASK` from claude_client.py (never called, replaced by Historian agent), `AskRequest` model from models.py (never imported), `backend/workers/scheduler.py` + `__init__.py` (never wired up, pure scaffold). Verified no broken imports. `apscheduler` dep now orphaned (noted for Step 7). 
 
 ## Step 7: /repobuildfix
-**Plan**: 
-**Status**: PENDING
-**Duration**: 
-**Notes**: 
+**Plan**: Fix 13 pre-existing TypeScript errors: Entity type missing named_in_docs/accused/convicted, centrality type wrong (number vs object), GraphEdge missing edge_type, SearchResult type coercion, test mock misaligned.
+**Status**: DONE
+**Duration**: ~5 min
+**Notes**: All 13 TS errors fixed. Added CentralityScores interface. Extended Entity with named_in_docs/accused/convicted + index signature. Extended GraphEdge with edge_type + index signature. Properly typed SearchResult mapping. Fixed test mock. `npx tsc --noEmit` clean. 
 
 ## Step 8: /repowireaudit
 **Plan**: 

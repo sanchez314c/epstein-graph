@@ -52,7 +52,7 @@ function transformToForceGraph(data: GraphData): {
     .map((e) => ({
       source: e.source,
       target: e.target,
-      label: e.label || (e as Record<string, unknown>).edge_type as string || "",
+      label: e.label || e.edge_type || "",
       confidence: e.confidence,
       color:
         e.confidence >= 0.8

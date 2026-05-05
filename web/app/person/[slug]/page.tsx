@@ -67,17 +67,17 @@ export default function PersonPage() {
 
         {/* Status badges */}
         <div className="mt-3 flex gap-2">
-          {Boolean((entity as Record<string, unknown>).named_in_docs) && (
+          {entity.named_in_docs && (
             <span className="rounded bg-neutral-600/20 border border-neutral-500/30 px-2 py-0.5 text-xs text-neutral-400">
               Named in documents
             </span>
           )}
-          {Boolean((entity as Record<string, unknown>).accused) && (
+          {entity.accused && (
             <span className="rounded bg-orange-600/20 border border-orange-500/30 px-2 py-0.5 text-xs text-orange-400">
               Accused
             </span>
           )}
-          {Boolean((entity as Record<string, unknown>).convicted) && (
+          {entity.convicted && (
             <span className="rounded bg-red-600/20 border border-red-500/30 px-2 py-0.5 text-xs text-red-400">
               Convicted
             </span>
@@ -115,7 +115,7 @@ export default function PersonPage() {
   );
 }
 
-function OverviewTab({ entityId, entity }: { entityId: string; entity: { id: string; metadata?: { birth?: string; death?: string; nationality?: string; role_classifications?: string[]; centrality?: number } } }) {
+function OverviewTab({ entityId, entity }: { entityId: string; entity: { id: string; metadata?: { birth?: string; death?: string; nationality?: string; role_classifications?: string[]; centrality?: number | { pagerank?: number; betweenness?: number; eigenvector?: number } } } }) {
   const { data: claims, isLoading } = useEntityClaims(entityId);
   const { data: edgesData } = useEntityEdges(entityId, 1);
 
@@ -145,13 +145,14 @@ function OverviewTab({ entityId, entity }: { entityId: string; entity: { id: str
           <div>
             <h3 className="text-xs font-medium uppercase tracking-wide text-muted-foreground">Network Centrality</h3>
             <div className="mt-1 space-y-0.5 text-sm font-mono text-teal-400">
-              {typeof entity.metadata.centrality === "object" ? (
-                <>
-                  {entity.metadata.centrality.pagerank != null && <div>PageRank: {Number(entity.metadata.centrality.pagerank).toFixed(6)}</div>}
-                  {entity.metadata.centrality.betweenness != null && <div>Betweenness: {Number(entity.metadata.centrality.betweenness).toFixed(6)}</div>}
-                  {entity.metadata.centrality.eigenvector != null && <div>Eigenvector: {Number(entity.metadata.centrality.eigenvector).toFixed(6)}</div>}
-                </>
-              ) : (
+              {typeof entity.metadata.centrality === "object" && entity.metadata.centrality !== null ? (() => {
+                const c = entity.metadata.centrality as import("@/lib/types").CentralityScores;
+                return <>
+                  {c.pagerank != null && <div>PageRank: {Number(c.pagerank).toFixed(6)}</div>}
+                  {c.betweenness != null && <div>Betweenness: {Number(c.betweenness).toFixed(6)}</div>}
+                  {c.eigenvector != null && <div>Eigenvector: {Number(c.eigenvector).toFixed(6)}</div>}
+                </>;
+              })() : (
                 <div>{Number(entity.metadata.centrality).toFixed(4)}</div>
               )}
             </div>
