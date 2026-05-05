@@ -10,7 +10,6 @@ import os
 import hashlib
 import json
 import logging
-import sys
 from collections import Counter
 
 from .claude_client import call_claude_structured

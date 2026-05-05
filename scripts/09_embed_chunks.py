@@ -72,7 +72,6 @@ def fetch_pending_chunks(cur):
 
 
 def embed_and_upsert(chunks, model, qclient, dry_run):
-    from sentence_transformers import SentenceTransformer
 
     if not chunks:
         log.info("No pending chunks to embed")

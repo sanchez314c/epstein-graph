@@ -13,14 +13,12 @@ import os
 import hashlib
 import json
 import logging
-import sys
-from datetime import date, timedelta
+from datetime import date
 from typing import Any
 
 from .claude_client import call_claude
 from .db import (
     fetch_entity_edges,
-    fetch_entity_names,
     fetch_top_entities_by_mentions,
     get_conn,
     insert_insight,

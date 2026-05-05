@@ -15,8 +15,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
-import re
 import time
 from pathlib import Path
 from datetime import datetime
@@ -48,9 +46,9 @@ def get_model():
         _model = AutoModelForSeq2SeqLM.from_pretrained(MODEL_NAME)
         if torch.cuda.is_available():
             _model = _model.to("cuda").half()
-            log(f"REBEL on GPU fp16")
+            log("REBEL on GPU fp16")
         else:
-            log(f"REBEL on CPU")
+            log("REBEL on CPU")
         _model.eval()
     return _tokenizer, _model
 

@@ -20,9 +20,8 @@ import json
 import csv
 import gzip
 import uuid
-import sys
 from pathlib import Path
-from collections import Counter, defaultdict
+from collections import Counter
 from datetime import datetime
 
 WB = Path("/home/user/RAID/Development/Projects/portfolio/00-WORKBENCH/epstein/epstein-graph")

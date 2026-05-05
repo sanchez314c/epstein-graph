@@ -18,7 +18,11 @@ Field map (input -> edge):
   dl -> metadata.last_seen_date
   w  -> metadata.weight
 """
-import json, os, re, sys, uuid
+import json
+import os
+import re
+import sys
+import uuid
 from datetime import date
 import psycopg2
 from psycopg2.extras import execute_batch

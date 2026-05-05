@@ -176,7 +176,7 @@ def main():
     with ProcessPoolExecutor(max_workers=args.workers) as ex:
         futs = {ex.submit(process_pdf, str(p)): p for p in pdfs}
         for i, fut in enumerate(as_completed(futs), 1):
-            p = futs[fut]
+            _pdf_path = futs[fut]  # noqa: F841 - kept for debug context
             try:
                 _, status = fut.result()
             except Exception as e:

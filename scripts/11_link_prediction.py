@@ -15,7 +15,6 @@ import argparse
 import os
 import logging
 
-import numpy as np
 import psycopg2
 import torch
 import torch.nn.functional as F
@@ -161,12 +160,9 @@ def negative_sampling(edge_index, num_nodes, num_neg_samples):
 
 def train_model(data, device, epochs=EPOCHS):
     """Train GraphSAGE for link prediction."""
-    edge_type_key = None
     for key in data.edge_types:
-        if "connected_to" in str(key) or "rev" in str(key):
-            continue
-        edge_type_key = key
-        break
+        if "connected_to" not in str(key) and "rev" not in str(key):
+            break
 
     # Use the first edge type (entity, connected_to, entity) or its reverse
     edge_types_list = list(data.edge_types)
@@ -248,7 +244,6 @@ def predict_links(z, id_to_idx, idx_to_id, mention_counts, edge_index_np, cur, d
 
     # Score all eligible pairs
     predictions = []
-    z_np = z.cpu().numpy()
 
     # Batch scoring for efficiency
     from itertools import combinations

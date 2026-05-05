@@ -18,10 +18,10 @@
 **Notes**: 13 files created: LICENSE, CONTRIBUTING.md, CODE_OF_CONDUCT.md, SECURITY.md, CHANGELOG.md, .editorconfig, ARCHITECTURE.md, docs/API.md, docs/DEVELOPMENT.md, docs/TESTING.md, docs/DEPLOYMENT.md, docs/DATA_SOURCES.md, docs/ETHICS.md. Sub-agent partially completed (LICENSE, CONTRIBUTING) before content filter block; remainder done in main context. 
 
 ## Step 3: /repoprep
-**Plan**: 
-**Status**: PENDING
-**Duration**: 
-**Notes**: 
+**Plan**: git init, fix .gitignore (exclude 620GB data dirs), version pinning (.nvmrc, .python-version), stack currency (npm minor bumps, ML deps held at compatible versions), self-containment (run-source-linux.sh), SYSTEM_DEPENDENCIES.md, VERSION_PINS.md.
+**Status**: DONE
+**Duration**: ~10 min
+**Notes**: Git initialized (204 files, 35k LOC). .gitignore fixed to exclude corpus/, graph/, processed/ etc. Node deps bumped to latest minor. Python ML deps held at 3.12-compatible versions (torch 2.4, spacy 3.7). 13 TS errors pre-existing (Step 7 will fix). Major frontend holdbacks documented (React 18, Next 14, TS 5, Tailwind 3, zustand 4). 
 
 ## Step 4: /repolint --fix
 **Plan**: 

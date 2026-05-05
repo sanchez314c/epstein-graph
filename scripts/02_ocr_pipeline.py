@@ -21,7 +21,6 @@ import sys
 import time
 import hashlib
 import json
-import os
 from pathlib import Path
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from datetime import datetime

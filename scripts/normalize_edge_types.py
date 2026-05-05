@@ -8,6 +8,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import sys
 from typing import Any
 
@@ -66,7 +67,6 @@ def _build_client() -> OpenAI:
     return OpenAI(api_key=api_key, base_url=ZAI_BASE_URL)
 
 
-import re
 _COUNT_SUFFIX = re.compile(r"\s*\(\d[\d,]*\)\s*$")
 
 

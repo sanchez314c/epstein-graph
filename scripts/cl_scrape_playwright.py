@@ -9,7 +9,6 @@ Then aria2c can bulk-fetch from the CDN (public, no WAF).
 
 import asyncio
 import re
-import json
 from pathlib import Path
 from datetime import datetime
 from playwright.async_api import async_playwright

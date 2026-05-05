@@ -11,13 +11,11 @@ import os
 import hashlib
 import json
 import logging
-import sys
 
 from .claude_client import call_claude_structured
 from .db import (
     fetch_entity_edges,
     fetch_entity_names,
-    fetch_persons_with_min_mentions,
     get_conn,
     insert_insight,
     insight_exists,

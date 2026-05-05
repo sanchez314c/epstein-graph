@@ -6,23 +6,16 @@ Tests: tool_search_text (Epstein resolves), tool_get_entity, tool_traverse_graph
 
 from __future__ import annotations
 
-import asyncio
 import uuid
 
-import asyncpg
 import pytest
 import pytest_asyncio
 
 from backend.config import settings
-from backend.db import init_pool, close_pool, get_pool
 from backend.services.tools import (
     tool_search_text,
     tool_get_entity,
     tool_traverse_graph,
-    tool_get_edges,
-    tool_get_document,
-    tool_get_contradictions,
-    tool_get_community,
     execute_tool,
 )
 

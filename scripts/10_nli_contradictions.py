@@ -175,7 +175,6 @@ def main():
     args = ap.parse_args()
 
     from transformers import AutoTokenizer, AutoModelForSequenceClassification
-    import torch
 
     device = get_device()
     device_str = "cuda" if device == "cuda" else "cpu"

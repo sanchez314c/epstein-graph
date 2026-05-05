@@ -1,13 +1,10 @@
 """Tests for ai_role_inference.py — role classification logic."""
 
-import hashlib
-import json
 import sys
 from datetime import date
 from pathlib import Path
 from unittest.mock import MagicMock, patch
 
-import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent))
 
@@ -15,7 +12,6 @@ from scripts.ai.ai_role_inference import (
     _build_edge_list,
     _make_prompt_hash,
     infer_one,
-    run_all,
     MODEL,
 )
 

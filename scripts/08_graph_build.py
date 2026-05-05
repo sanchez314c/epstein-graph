@@ -31,7 +31,6 @@ Merging rules:
 
 import argparse
 import csv
-import hashlib
 import json
 from pathlib import Path
 from collections import defaultdict, Counter

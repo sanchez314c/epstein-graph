@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Login to CourtListener, navigate to /profile/api/, extract API token."""
-import asyncio, os, re, sys
+import asyncio
+import os
+import re
 from pathlib import Path
 from playwright.async_api import async_playwright
 
@@ -83,7 +85,8 @@ async def main():
         token = None
         # Pattern 1: "Token XXXX"
         m = re.search(r'\bToken\s+([A-Fa-f0-9]{30,80})\b', html)
-        if m: token = m.group(1)
+        if m:
+            token = m.group(1)
         # Pattern 2: inside <code> or readonly input
         if not token:
             for el in await page.query_selector_all("code, input[readonly], input[type='text'][value]"):
@@ -95,7 +98,8 @@ async def main():
         # Pattern 3: copy button's data attr or nearby text
         if not token:
             m = re.search(r'["\']([A-Fa-f0-9]{40})["\']', html)
-            if m: token = m.group(1)
+            if m:
+                token = m.group(1)
 
         if token:
             (TOKEN_DIR / "token").write_text(token)

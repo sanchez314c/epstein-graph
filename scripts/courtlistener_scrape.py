@@ -9,7 +9,6 @@ Then aria2c can pull them all in bulk.
 
 import re
 import time
-import json
 import requests
 from pathlib import Path
 from datetime import datetime

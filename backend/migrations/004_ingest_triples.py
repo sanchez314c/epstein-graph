@@ -21,7 +21,6 @@ import os
 import re
 import sys
 import time
-import uuid
 from collections import defaultdict
 from pathlib import Path
 

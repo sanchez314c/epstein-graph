@@ -1,9 +1,7 @@
 """Tests for 10_nli_contradictions.py — verify NLI pair selection and scoring."""
 
-import sys
-import os
 from pathlib import Path
-from unittest.mock import MagicMock, patch
+from unittest.mock import MagicMock
 import uuid
 import torch
 

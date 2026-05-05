@@ -12,7 +12,6 @@ import csv
 import re
 import sys
 from pathlib import Path
-from urllib.parse import urlparse
 
 sys.path.insert(0, str(Path(__file__).parent))
 from _tor_context import tor_browser

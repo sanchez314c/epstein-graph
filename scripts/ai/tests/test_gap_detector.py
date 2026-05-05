@@ -1,11 +1,10 @@
 """Tests for ai_gap_detector.py — temporal gap detection logic."""
 
 import sys
-from datetime import date, timedelta
+from datetime import date
 from pathlib import Path
 from unittest.mock import MagicMock, patch
 
-import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent))
 

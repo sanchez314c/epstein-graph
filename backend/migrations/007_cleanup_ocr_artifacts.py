@@ -118,7 +118,7 @@ def main():
         cur.execute("SELECT COUNT(*) AS c FROM edge")
         edge_after = cur.fetchone()["c"]
 
-    print(f"\n=== SUMMARY ===", file=sys.stderr)
+    print("\n=== SUMMARY ===", file=sys.stderr)
     print(f"entities before: {total_before:,}", file=sys.stderr)
     print(f"entities after:  {total_after:,}", file=sys.stderr)
     print(f"deleted:         {total_deleted:,}", file=sys.stderr)

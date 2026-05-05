@@ -5,7 +5,6 @@ from __future__ import annotations
 from typing import Any
 
 from qdrant_client import QdrantClient
-from qdrant_client.http.exceptions import UnexpectedResponse
 
 from backend.config import settings
 

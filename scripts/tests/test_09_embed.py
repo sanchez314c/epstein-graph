@@ -1,11 +1,8 @@
 """Tests for 09_embed_chunks.py — verify embedding + Qdrant upsert payload shape."""
 
-import sys
-import os
 from pathlib import Path
 from unittest.mock import MagicMock, patch
 import numpy as np
-import pytest
 
 SCRIPTS_DIR = Path(__file__).resolve().parent.parent
 

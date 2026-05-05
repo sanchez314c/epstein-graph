@@ -15,7 +15,7 @@ from httpx import ASGITransport, AsyncClient
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", ".."))
 
 from backend.config import settings
-from backend.db import close_pool, init_pool, get_pool
+from backend.db import close_pool, init_pool
 from backend.main import app
 
 
