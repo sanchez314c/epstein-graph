@@ -48,10 +48,10 @@
 **Notes**: All 13 TS errors fixed. Added CentralityScores interface. Extended Entity with named_in_docs/accused/convicted + index signature. Extended GraphEdge with edge_type + index signature. Properly typed SearchResult mapping. Fixed test mock. `npx tsc --noEmit` clean. 
 
 ## Step 8: /repowireaudit
-**Plan**: 
-**Status**: PENDING
-**Duration**: 
-**Notes**: 
+**Plan**: Cross-reference all 26 frontend API calls (web/lib/api.ts) against 15 backend routers. Verify all 10 DB tables have readers/writers. Check Qdrant collection wiring.
+**Status**: DONE
+**Duration**: ~5 min
+**Notes**: CLEAN. All 26 frontend endpoints wired to backend handlers. All 10 DB tables covered. Only unwired route is GET /api/health (infra endpoint, by design). Zero dead wires. Zero orphaned code. WIRE_AUDIT.md generated. 
 
 ## Step 9: /reporestyleneo
 **Plan**: 
