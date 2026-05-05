@@ -1,6 +1,12 @@
 // Epstein Graph — browser UI
 // Loads nodes.json + edges.json, renders cytoscape graph, provides search/drill-down.
 
+function esc(s) {
+  const d = document.createElement("div");
+  d.textContent = s;
+  return d.innerHTML;
+}
+
 const TYPE_COLOR = {
   person: "#36c1b8",
   organization: "#ff8e26",
@@ -153,8 +159,8 @@ function render() {
 
 function showNodeDetails(node) {
   const d = node.data();
-  const tags = (d.tg || []).map(t => `<span class="tag on">${t}</span>`).join("");
-  const aliases = (d.a || []).slice(0, 8).join(", ") || "—";
+  const tags = (d.tg || []).map(t => `<span class="tag on">${esc(t)}</span>`).join("");
+  const aliases = (d.a || []).slice(0, 8).map(esc).join(", ") || "—";
   const mentionTotal = (d.mc || 0) + (d.nc || 0);
 
   // find incident edges
@@ -165,17 +171,17 @@ function showNodeDetails(node) {
     const other = cy.getElementById(otherId).data();
     const direction = ed.s === d.id ? "→" : "←";
     return `<div class="edge">
-      <div><span class="rel">${ed.r}</span> ${direction} <span class="other">${other?.n || otherId}</span></div>
-      <div class="meta">weight=${ed.w || 0} · confidence=${(ed.c || 0).toFixed(2)} · ${ed.df || "?"} → ${ed.dl || "?"}</div>
+      <div><span class="rel">${esc(ed.r)}</span> ${direction} <span class="other">${esc(other?.n || otherId)}</span></div>
+      <div class="meta">weight=${ed.w || 0} · confidence=${(ed.c || 0).toFixed(2)} · ${esc(ed.df || "?")} → ${esc(ed.dl || "?")}</div>
     </div>`;
   }).slice(0, 50).join("");
 
   document.getElementById("details").innerHTML = `
-    <h3>${d.n}</h3>
+    <h3>${esc(d.n)}</h3>
     <div class="kv">
-      <div class="k">type</div><div class="v">${d.t}</div>
+      <div class="k">type</div><div class="v">${esc(d.t)}</div>
       <div class="k">mentions</div><div class="v">${mentionTotal} <small>(rh:${d.mc || 0} + our-ner:${d.nc || 0})</small></div>
-      <div class="k">derivation</div><div class="v">${d.d || "—"}</div>
+      <div class="k">derivation</div><div class="v">${esc(d.d || "—")}</div>
       <div class="k">aliases</div><div class="v">${aliases}</div>
       <div class="k">tags</div><div class="v">${tags || "—"}</div>
     </div>
@@ -191,13 +197,13 @@ function showEdgeDetails(edge) {
   const target = cy.getElementById(d.t).data();
 
   document.getElementById("details").innerHTML = `
-    <h3>${d.r}</h3>
+    <h3>${esc(d.r)}</h3>
     <div class="kv">
-      <div class="k">source</div><div class="v">${source?.n || d.s}</div>
-      <div class="k">target</div><div class="v">${target?.n || d.t}</div>
+      <div class="k">source</div><div class="v">${esc(source?.n || d.s)}</div>
+      <div class="k">target</div><div class="v">${esc(target?.n || d.t)}</div>
       <div class="k">weight</div><div class="v">${d.w || 0}</div>
       <div class="k">confidence</div><div class="v">${(d.c || 0).toFixed(2)}</div>
-      <div class="k">date range</div><div class="v">${d.df || "?"} → ${d.dl || "?"}</div>
+      <div class="k">date range</div><div class="v">${esc(d.df || "?")} → ${esc(d.dl || "?")}</div>
     </div>
     <p style="color:#8a92a6; font-size:10px; margin-top:12px">
       Evidence citation details live in the source graph (EFTA doc IDs).
@@ -213,9 +219,9 @@ function handleSearch() {
   const hits = fuse.search(q).slice(0, 12);
   out.innerHTML = hits.map(h => {
     const n = h.item;
-    return `<div class="hit" data-id="${n.id}">
-      <b>${n.n}</b>
-      <span class="meta">${n.t} · ${(n.mc || 0) + (n.nc || 0)}</span>
+    return `<div class="hit" data-id="${esc(n.id)}">
+      <b>${esc(n.n)}</b>
+      <span class="meta">${esc(n.t)} · ${(n.mc || 0) + (n.nc || 0)}</span>
     </div>`;
   }).join("");
   out.querySelectorAll(".hit").forEach(el => {

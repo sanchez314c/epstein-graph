@@ -4,7 +4,7 @@ import uuid
 from datetime import date, datetime
 from typing import Any
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, EmailStr, Field
 
 
 # ── Entity ──────────────────────────────────────────────────────────────────
@@ -250,7 +250,7 @@ class HypothesizeResponse(BaseModel):
 
 class ReviewRequestCreate(BaseModel):
     entity_id: uuid.UUID
-    email: str
+    email: EmailStr
     reason: str
 
 

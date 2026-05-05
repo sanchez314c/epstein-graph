@@ -5,7 +5,7 @@ from __future__ import annotations
 import uuid
 from typing import Any
 
-from fastapi import APIRouter, Query
+from fastapi import APIRouter, HTTPException, Query
 
 from backend.db import get_pool
 from backend.models import GraphData, GraphEdge, GraphNode
@@ -32,7 +32,10 @@ async def get_graph(
     edge_list: list[GraphEdge] = []
 
     if seeds:
-        seed_ids = [uuid.UUID(s.strip()) for s in seeds.split(",") if s.strip()]
+        try:
+            seed_ids = [uuid.UUID(s.strip()) for s in seeds.split(",") if s.strip()]
+        except ValueError:
+            raise HTTPException(status_code=400, detail="Invalid UUID in seeds parameter")
         node_ids.update(seed_ids)
     else:
         type_filter = ""

@@ -5,7 +5,7 @@ from __future__ import annotations
 from datetime import date
 from typing import Any
 
-from fastapi import APIRouter
+from fastapi import APIRouter, HTTPException
 
 from backend.db import get_pool
 from backend.models import MapPoint, MapResponse
@@ -30,7 +30,10 @@ async def get_map(
     idx = 1
 
     if bounds:
-        parts = [float(x) for x in bounds.split(",")]
+        try:
+            parts = [float(x) for x in bounds.split(",")]
+        except ValueError:
+            raise HTTPException(status_code=400, detail="Invalid bounds format, expected: sw_lat,sw_lng,ne_lat,ne_lng")
         if len(parts) == 4:
             conditions.extend([
                 f"(e.metadata->>'lat')::float >= ${idx}",

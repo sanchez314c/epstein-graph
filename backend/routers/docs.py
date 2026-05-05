@@ -3,15 +3,33 @@
 from __future__ import annotations
 
 import os
+import re
 import uuid
 
 from fastapi import APIRouter, HTTPException
 from fastapi.responses import FileResponse, StreamingResponse
 
+from backend.config import settings
 from backend.db import get_pool
 from backend.models import Document, DocumentPage, EntityBrief
 
 router = APIRouter(prefix="/api/doc", tags=["documents"])
+
+_SAFE_FILENAME_RE = re.compile(r'[^\w\s\-.]')
+
+
+def _sanitize_filename(name: str) -> str:
+    """Strip characters that could break Content-Disposition headers."""
+    return _SAFE_FILENAME_RE.sub('_', name).strip()[:200]
+
+
+def _validate_file_path(file_path: str) -> str:
+    """Ensure file_path resolves within the project corpus directories."""
+    resolved = os.path.realpath(file_path)
+    project_root = os.path.realpath(settings.project_root)
+    if not resolved.startswith(project_root + os.sep):
+        raise HTTPException(status_code=403, detail="Access denied")
+    return resolved
 
 
 @router.get("/{doc_id}", response_model=Document, summary="Document metadata by ID")
@@ -65,7 +83,7 @@ async def stream_pdf(doc_id: uuid.UUID) -> StreamingResponse:
     if not row:
         raise HTTPException(status_code=404, detail="Document not found")
 
-    file_path = row["path"]
+    file_path = _validate_file_path(row["path"])
     if not os.path.isfile(file_path):
         raise HTTPException(status_code=404, detail="PDF file not found on disk")
 
@@ -74,10 +92,11 @@ async def stream_pdf(doc_id: uuid.UUID) -> StreamingResponse:
             while chunk := f.read(65536):
                 yield chunk
 
+    filename = _sanitize_filename(row['title'] or str(doc_id)) + ".pdf"
     return StreamingResponse(
         iter_file(),
         media_type="application/pdf",
-        headers={"Content-Disposition": f"inline; filename=\"{row['title'] or doc_id}.pdf\""},
+        headers={"Content-Disposition": f"inline; filename=\"{filename}\""},
     )
 
 
@@ -89,9 +108,9 @@ async def download_pdf(doc_id: uuid.UUID) -> FileResponse:
     if not row:
         raise HTTPException(status_code=404, detail="Document not found")
 
-    file_path = row["path"]
+    file_path = _validate_file_path(row["path"])
     if not os.path.isfile(file_path):
         raise HTTPException(status_code=404, detail="PDF file not found on disk")
 
-    filename = f"{row['title'] or doc_id}.pdf"
+    filename = _sanitize_filename(row['title'] or str(doc_id)) + ".pdf"
     return FileResponse(file_path, media_type="application/pdf", filename=filename)

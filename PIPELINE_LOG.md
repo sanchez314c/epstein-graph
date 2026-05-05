@@ -24,16 +24,16 @@
 **Notes**: Git initialized (204 files, 35k LOC). .gitignore fixed to exclude corpus/, graph/, processed/ etc. Node deps bumped to latest minor. Python ML deps held at 3.12-compatible versions (torch 2.4, spacy 3.7). 13 TS errors pre-existing (Step 7 will fix). Major frontend holdbacks documented (React 18, Next 14, TS 5, Tailwind 3, zustand 4). 
 
 ## Step 4: /repolint --fix
-**Plan**: 
-**Status**: PENDING
-**Duration**: 
-**Notes**: 
+**Plan**: Install ruff, run ruff check --fix on Python, create .eslintrc.json, run next lint --fix on TypeScript. Fix remaining manual issues.
+**Status**: DONE
+**Duration**: ~5 min
+**Notes**: Ruff: 71 issues found, 65 auto-fixed, 6 manual fixes (unused vars in 03_chunk, 11_link_prediction; multi-statement lines in cl_get_token; import ordering in normalize_edge_types). ESLint: zero issues. 40 files changed. 
 
 ## Step 5: /repoaudit audit
-**Plan**: 
-**Status**: PENDING
-**Duration**: 
-**Notes**: 
+**Plan**: Audit all 15 backend routers, 4 services, 13 ML scripts, frontend app.js, models, config for security (SQLi, XSS, path traversal, header injection, credential exposure), error handling, input validation, and code quality. Auto-fix all findings.
+**Status**: DONE
+**Duration**: ~12 min
+**Notes**: 9 findings fixed across 10 files: 3 critical (path traversal in docs.py, hardcoded creds in cl_get_token.py, stored XSS in timeline.py), 6 medium (Content-Disposition injection, UUID/float parsing, silent exceptions, email validation, frontend XSS). 5 informational accepted. AUDIT_REPORT.md generated. All SQL uses parameterized queries (clean). CORS properly restricted. Rate limiting adequate. 
 
 ## Step 6: /reporefactorclean
 **Plan**: 

@@ -6,9 +6,9 @@ import re
 from pathlib import Path
 from playwright.async_api import async_playwright
 
-EMAIL = "jason@jasonpaulmichaels.co"
-USERNAME = "jasonpaulmichaels"
-PASSWORD = "REMOVED"
+EMAIL = os.environ.get("CL_EMAIL", "")
+USERNAME = os.environ.get("CL_USERNAME", "")
+PASSWORD = os.environ.get("CL_PASSWORD", "")
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
 STEALTH_JS = """
 Object.defineProperty(navigator, 'webdriver', { get: () => undefined });

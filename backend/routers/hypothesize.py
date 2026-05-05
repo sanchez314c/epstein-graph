@@ -3,12 +3,15 @@
 from __future__ import annotations
 
 import json
+import logging
 
 from fastapi import APIRouter
 
 from backend.db import get_pool
 from backend.models import HypothesizeRequest, HypothesizeResponse, Hypothesis
 from backend.services.claude_client import generate_hypotheses
+
+logger = logging.getLogger(__name__)
 
 router = APIRouter(tags=["hypothesize"])
 
@@ -54,8 +57,8 @@ async def hypothesize(req: HypothesizeRequest) -> HypothesizeResponse:
                 f"[{c.get('document_id', '?')}:{c.get('page', '?')}] {c['text']}"
                 for c in results
             )
-    except Exception:
-        pass
+    except Exception as exc:
+        logger.warning("Chunk retrieval for hypothesize failed: %s", exc)
 
     raw = await generate_hypotheses(summaries, edge_data, chunk_data)
     try:

@@ -4,9 +4,10 @@ from __future__ import annotations
 
 import uuid
 from datetime import date
+from html import escape as html_escape
 from typing import Any
 
-from fastapi import APIRouter, Query
+from fastapi import APIRouter, HTTPException, Query
 
 from backend.db import get_pool
 
@@ -32,7 +33,10 @@ async def get_timeline(
     idx = 1
 
     if entities:
-        entity_ids = [uuid.UUID(e.strip()) for e in entities.split(",") if e.strip()]
+        try:
+            entity_ids = [uuid.UUID(e.strip()) for e in entities.split(",") if e.strip()]
+        except ValueError:
+            raise HTTPException(status_code=400, detail="Invalid UUID in entities parameter")
         conditions.append(f"(ed.src = ANY(${idx}) OR ed.dst = ANY(${idx}))")
         params.append(entity_ids)
         idx += 1
@@ -63,8 +67,8 @@ async def get_timeline(
 
     events = []
     for r in rows:
-        edge_type = (r["edge_type"] or "").replace("_", " ")
-        content = f"<b>{r['src_name']}</b> {edge_type} <b>{r['dst_name']}</b>"
+        edge_type = html_escape((r["edge_type"] or "").replace("_", " "))
+        content = f"<b>{html_escape(r['src_name'])}</b> {edge_type} <b>{html_escape(r['dst_name'])}</b>"
 
         events.append({
             "id": str(r["id"]),
