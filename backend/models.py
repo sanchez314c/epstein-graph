@@ -217,12 +217,6 @@ class SearchResult(BaseModel):
     mode: str
 
 
-# ── Ask ─────────────────────────────────────────────────────────────────────
-
-class AskRequest(BaseModel):
-    question: str
-
-
 # ── Hypothesize ─────────────────────────────────────────────────────────────
 
 class HypothesizeRequest(BaseModel):

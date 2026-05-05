@@ -36,10 +36,10 @@
 **Notes**: 9 findings fixed across 10 files: 3 critical (path traversal in docs.py, hardcoded creds in cl_get_token.py, stored XSS in timeline.py), 6 medium (Content-Disposition injection, UUID/float parsing, silent exceptions, email validation, frontend XSS). 5 informational accepted. AUDIT_REPORT.md generated. All SQL uses parameterized queries (clean). CORS properly restricted. Rate limiting adequate. 
 
 ## Step 6: /reporefactorclean
-**Plan**: 
-**Status**: PENDING
-**Duration**: 
-**Notes**: 
+**Plan**: Scan all backend files for dead code: unused functions, unused model classes, unused modules. Verify each removal doesn't break imports. Remove with test verification.
+**Status**: DONE
+**Duration**: ~4 min
+**Notes**: Removed: `stream_ask()` + `_SYSTEM_PROMPT_ASK` from claude_client.py (never called, replaced by Historian agent), `AskRequest` model from models.py (never imported), `backend/workers/scheduler.py` + `__init__.py` (never wired up, pure scaffold). Verified no broken imports. `apscheduler` dep now orphaned (noted for Step 7). 
 
 ## Step 7: /repobuildfix
 **Plan**: 

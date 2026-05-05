@@ -8,20 +8,12 @@ from __future__ import annotations
 
 import json
 import os
-from typing import AsyncIterator
 
 from openai import AsyncOpenAI
 
 DEFAULT_MODEL = os.environ.get("LLM_MODEL", "glm-5.1")
 DEFAULT_BASE_URL = os.environ.get("ZAI_BASE_URL", "https://api.z.ai/api/coding/paas/v4")
 
-
-_SYSTEM_PROMPT_ASK = (
-    "You are a research assistant for the Epstein document archive. "
-    "Answer strictly from the provided document excerpts. Every factual "
-    "statement must cite [doc_id:page]. If the excerpts do not contain "
-    "enough information, say so. Never speculate or fabricate sources."
-)
 
 _SYSTEM_PROMPT_HYPOTHESIZE = (
     "You are an investigative research assistant. Given observations and "
@@ -48,32 +40,6 @@ def _get_client() -> AsyncOpenAI:
             raise RuntimeError("ZAI_API_KEY not set")
         _client = AsyncOpenAI(api_key=api_key, base_url=DEFAULT_BASE_URL)
     return _client
-
-
-async def stream_ask(
-    question: str, context_chunks: list[dict]
-) -> AsyncIterator[str]:
-    """Stream an answer with RAG context. Yields text deltas."""
-    client = _get_client()
-    chunks_text = "\n\n".join(
-        f"[{c.get('document_id', 'unknown')}:{c.get('page', '?')}] {c['text']}"
-        for c in context_chunks
-    )
-    user_content = f"Question: {question}\n\nDocument excerpts:\n{chunks_text}"
-
-    stream = await client.chat.completions.create(
-        model=os.environ.get("LLM_MODEL", DEFAULT_MODEL),
-        max_tokens=2048,
-        stream=True,
-        messages=[
-            {"role": "system", "content": _SYSTEM_PROMPT_ASK},
-            {"role": "user", "content": user_content},
-        ],
-    )
-    async for chunk in stream:
-        delta = chunk.choices[0].delta.content if chunk.choices else None
-        if delta:
-            yield delta
 
 
 async def generate_hypotheses(
