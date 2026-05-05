@@ -79,7 +79,9 @@ export default function HomePage() {
               key={btn.href}
               href={btn.href}
               className={cn(
-                "group flex flex-col items-center gap-3 rounded-xl border bg-card p-6 transition-all",
+                "group flex flex-col items-center gap-3 rounded-xl border bg-white/[0.03] backdrop-blur-xl p-6",
+                "transition-all duration-300 ease-out hover:scale-[1.03] active:scale-[0.98]",
+                "hover:shadow-[0_0_30px_rgba(45,212,191,0.1)]",
                 btn.color
               )}
             >
@@ -99,7 +101,7 @@ export default function HomePage() {
       <div className="mb-16 grid grid-cols-2 gap-4">
         <Link
           href="/insights"
-          className="group flex items-center gap-4 rounded-xl border border-border bg-card p-5 transition-colors hover:border-teal-500/30"
+          className="group flex items-center gap-4 rounded-xl border border-white/[0.06] bg-white/[0.03] backdrop-blur-xl p-5 transition-all duration-300 hover:border-teal-400/20 hover:bg-white/[0.05] hover:shadow-[0_0_20px_rgba(45,212,191,0.08)]"
         >
           <Brain className="h-6 w-6 text-purple-400" />
           <div>
@@ -111,7 +113,7 @@ export default function HomePage() {
         </Link>
         <Link
           href="/hypothesis"
-          className="group flex items-center gap-4 rounded-xl border border-border bg-card p-5 transition-colors hover:border-teal-500/30"
+          className="group flex items-center gap-4 rounded-xl border border-white/[0.06] bg-white/[0.03] backdrop-blur-xl p-5 transition-all duration-300 hover:border-teal-400/20 hover:bg-white/[0.05] hover:shadow-[0_0_20px_rgba(45,212,191,0.08)]"
         >
           <Sparkles className="h-6 w-6 text-yellow-400" />
           <div>
@@ -141,14 +143,14 @@ export default function HomePage() {
             ))}
           </div>
         ) : (
-          <div className="rounded-lg border border-dashed border-border p-8 text-center text-sm text-muted-foreground">
+          <div className="rounded-lg border border-dashed border-white/[0.08] bg-white/[0.01] p-8 text-center text-sm text-muted-foreground">
             No entities loaded yet. Start the backend to populate data.
           </div>
         )}
       </div>
 
       {/* Ethics notice */}
-      <div className="mt-16 rounded-lg border border-border bg-card/50 p-6 text-center text-xs text-muted-foreground">
+      <div className="mt-16 rounded-lg border border-white/[0.06] bg-white/[0.02] backdrop-blur-xl p-6 text-center text-xs text-muted-foreground">
         <p>
           Every claim in this archive cites its source document, page, and
           character span. &ldquo;Named in documents&rdquo;, &ldquo;accused&rdquo;,

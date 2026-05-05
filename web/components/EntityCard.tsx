@@ -28,7 +28,10 @@ export default function EntityCard({ entity, compact, className }: EntityCardPro
     <Link
       href={href}
       className={cn(
-        "block rounded-lg border border-border bg-card p-4 transition-colors hover:border-teal-500/30 hover:bg-card/80",
+        "block rounded-lg border border-white/[0.06] bg-white/[0.03] backdrop-blur-xl p-4",
+        "transition-all duration-300 ease-out",
+        "hover:bg-white/[0.06] hover:border-teal-400/20 hover:shadow-[0_0_20px_rgba(45,212,191,0.08)]",
+        "hover:scale-[1.01] active:scale-[0.995]",
         compact && "p-3",
         className
       )}

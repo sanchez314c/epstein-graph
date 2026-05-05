@@ -55,7 +55,7 @@ export default function DocPage() {
         <div className="flex items-center gap-2">
           <a
             href={getDocumentDownloadUrl(id)}
-            className="flex items-center gap-1.5 rounded border border-border px-3 py-1.5 text-xs text-muted-foreground transition-colors hover:border-teal-500/30 hover:text-foreground"
+            className="flex items-center gap-1.5 rounded border border-white/[0.06] bg-white/[0.02] px-3 py-1.5 text-xs text-muted-foreground transition-all duration-200 hover:border-teal-400/20 hover:text-foreground hover:bg-white/[0.04]"
           >
             <Download className="h-3.5 w-3.5" />
             Download
@@ -64,7 +64,7 @@ export default function DocPage() {
       </div>
 
       {/* PDF Viewer */}
-      <div className="h-[calc(100vh-12rem)] rounded-lg border border-border overflow-hidden">
+      <div className="h-[calc(100vh-12rem)] rounded-lg border border-white/[0.06] overflow-hidden">
         <PDFViewer documentId={id} />
       </div>
     </div>

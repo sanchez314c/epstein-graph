@@ -44,7 +44,7 @@ export default function CitationFootnote({
       </sup>
 
       {showPreview && quote && (
-        <div className="absolute bottom-full left-0 z-50 mb-2 w-72 rounded-lg border border-border bg-card p-3 shadow-xl">
+        <div className="absolute bottom-full left-0 z-50 mb-2 w-72 rounded-lg border border-white/[0.08] bg-black/80 backdrop-blur-2xl p-3 shadow-[0_0_30px_rgba(0,0,0,0.5)]">
           <div className="text-xs font-serif italic text-muted-foreground leading-relaxed">
             &ldquo;{quote}&rdquo;
           </div>

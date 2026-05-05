@@ -78,7 +78,7 @@ export default function PlacePage() {
 
       {/* Embedded Map */}
       {mapData && (
-        <div className="mb-8 h-64 rounded-lg border border-border overflow-hidden">
+        <div className="mb-8 h-64 rounded-lg border border-white/[0.06] overflow-hidden">
           <MapCanvas data={mapData} />
         </div>
       )}
@@ -95,7 +95,7 @@ export default function PlacePage() {
                 <Link
                   key={event.id}
                   href={`/event/${event.id}`}
-                  className="block rounded border border-border bg-card p-3 transition-colors hover:border-teal-500/30"
+                  className="block rounded border border-white/[0.06] bg-white/[0.03] p-3 transition-all duration-300 hover:border-teal-400/20 hover:bg-white/[0.05] hover:shadow-[0_0_15px_rgba(45,212,191,0.06)]"
                 >
                   <div className="text-xs font-mono text-teal-400">
                     {formatDate(event.event_date)}
@@ -124,7 +124,7 @@ export default function PlacePage() {
                   <Link
                     key={connected.id}
                     href={`${entityTypePath(connected.type)}/${connected.slug}`}
-                    className="block rounded border border-border bg-card p-3 transition-colors hover:border-teal-500/30"
+                    className="block rounded border border-white/[0.06] bg-white/[0.03] p-3 transition-all duration-300 hover:border-teal-400/20 hover:bg-white/[0.05] hover:shadow-[0_0_15px_rgba(45,212,191,0.06)]"
                   >
                     <div className="text-sm font-medium text-foreground">
                       {connected.canonical_name}

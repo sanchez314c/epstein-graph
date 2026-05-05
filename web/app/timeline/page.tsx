@@ -29,12 +29,12 @@ export default function TimelinePage() {
   return (
     <div className="flex h-[calc(100vh-3.5rem)]">
       {showFilters && (
-        <div className="w-64 shrink-0 overflow-y-auto border-r border-border bg-card p-4">
+        <div className="w-64 shrink-0 overflow-y-auto border-r border-white/[0.06] bg-white/[0.02] backdrop-blur-xl p-4">
           <div className="mb-4 flex items-center justify-between">
             <h2 className="text-sm font-semibold text-foreground">Filters</h2>
             <button
               onClick={() => setShowFilters(false)}
-              className="text-xs text-muted-foreground hover:text-foreground"
+              className="text-xs text-muted-foreground transition-colors hover:text-foreground"
             >
               Hide
             </button>
@@ -46,7 +46,7 @@ export default function TimelinePage() {
       {!showFilters && (
         <button
           onClick={() => setShowFilters(true)}
-          className="absolute left-4 top-20 z-40 rounded-lg border border-border bg-card p-2 text-muted-foreground hover:text-foreground"
+          className="absolute left-4 top-20 z-40 rounded-lg border border-white/[0.06] bg-white/[0.03] backdrop-blur-xl p-2 text-muted-foreground transition-all duration-200 hover:text-foreground hover:border-teal-400/20"
         >
           <SlidersHorizontal className="h-4 w-4" />
         </button>
@@ -79,11 +79,11 @@ export default function TimelinePage() {
                 <div className="sticky top-0 z-10 mb-3 bg-background/90 py-1">
                   <h2 className="text-lg font-semibold text-teal-400">{year}</h2>
                 </div>
-                <div className="relative ml-4 border-l border-border pl-6">
+                <div className="relative ml-4 border-l border-white/[0.08] pl-6">
                   {groupedByYear[year].map((event) => (
                     <div key={event.id} className="relative mb-3">
                       <div className="absolute -left-[29px] top-1.5 h-2.5 w-2.5 rounded-full border-2 border-teal-400 bg-background" />
-                      <div className="rounded border border-border bg-card p-3 transition-colors hover:border-teal-500/30">
+                      <div className="rounded border border-white/[0.06] bg-white/[0.03] backdrop-blur-xl p-3 transition-all duration-300 hover:border-teal-400/20 hover:bg-white/[0.05] hover:shadow-[0_0_15px_rgba(45,212,191,0.06)]">
                         <div className="flex items-center gap-3">
                           <span className="text-xs font-mono text-teal-400">
                             {event.start}

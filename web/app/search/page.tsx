@@ -70,7 +70,7 @@ function SearchPageContent() {
       )}
 
       {error && (
-        <div className="rounded-lg border border-red-500/30 bg-red-600/10 p-4 text-sm text-red-400">
+        <div className="rounded-lg border border-red-500/20 bg-red-600/5 backdrop-blur-xl p-4 text-sm text-red-400">
           {error}
         </div>
       )}
@@ -84,7 +84,7 @@ function SearchPageContent() {
             <Link
               key={result.chunk_id}
               href={`/doc/${result.document_id}`}
-              className="block rounded-lg border border-border bg-card p-4 transition-colors hover:border-teal-500/30"
+              className="block rounded-lg border border-white/[0.06] bg-white/[0.03] backdrop-blur-xl p-4 transition-all duration-300 hover:border-teal-400/20 hover:bg-white/[0.05] hover:shadow-[0_0_15px_rgba(45,212,191,0.06)]"
             >
               <div className="flex items-start gap-3">
                 <FileText className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" />
@@ -114,7 +114,7 @@ function SearchPageContent() {
       )}
 
       {results.length === 0 && !isSearching && !askQuery && hasSearched && (
-        <div className="rounded-lg border border-dashed border-border p-8 text-center text-sm text-muted-foreground">
+        <div className="rounded-lg border border-dashed border-white/[0.08] bg-white/[0.01] p-8 text-center text-sm text-muted-foreground">
           No results found. Try different search terms.
         </div>
       )}

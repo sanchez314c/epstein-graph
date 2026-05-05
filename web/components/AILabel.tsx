@@ -92,7 +92,7 @@ export default function AILabel({
       </div>
 
       {showEvidence && evidence && evidence.length > 0 && (
-        <div className="mt-1 rounded border border-border bg-card p-2 text-xs text-muted-foreground">
+        <div className="mt-1 rounded border border-white/[0.06] bg-white/[0.03] p-2 text-xs text-muted-foreground">
           <ul className="space-y-1">
             {evidence.map((ref, i) => (
               <li key={i} className="flex items-start gap-2">

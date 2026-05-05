@@ -37,7 +37,7 @@ export default function NarrativePage() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-8">
       {/* Header */}
-      <div className="mb-8 border-b border-border pb-6">
+      <div className="mb-8 border-b border-white/[0.06] pb-6">
         <AILabel
           type="generated"
           confidence={insight.confidence}
@@ -74,7 +74,7 @@ export default function NarrativePage() {
 
       {/* Footnotes */}
       {footnotes.length > 0 && (
-        <div className="mt-12 border-t border-border pt-8">
+        <div className="mt-12 border-t border-white/[0.06] pt-8">
           <h2 className="mb-4 text-sm font-medium uppercase tracking-wide text-muted-foreground">
             Footnotes
           </h2>

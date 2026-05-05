@@ -52,8 +52,8 @@ export default function SearchBar({
 
   return (
     <form onSubmit={handleSubmit} className={cn("relative", className)}>
-      <div className="flex items-center rounded-lg border border-border bg-card">
-        <div className="flex items-center gap-1 border-r border-border px-3">
+      <div className="flex items-center rounded-lg border border-white/[0.06] bg-white/[0.03] backdrop-blur-xl transition-all duration-300 focus-within:border-teal-400/30 focus-within:shadow-[0_0_20px_rgba(45,212,191,0.08)]">
+        <div className="flex items-center gap-1 border-r border-white/[0.06] px-3">
           <button
             type="button"
             onClick={() => setMode("literal")}

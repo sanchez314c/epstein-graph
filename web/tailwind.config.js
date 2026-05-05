@@ -65,6 +65,20 @@ module.exports = {
         sans: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"],
         serif: ["Lora", "ui-serif", "Georgia", "serif"],
       },
+      keyframes: {
+        "glow-pulse": {
+          "0%, 100%": { opacity: "0.4" },
+          "50%": { opacity: "1" },
+        },
+        "skeleton-glow": {
+          "0%": { backgroundPosition: "-200% 0" },
+          "100%": { backgroundPosition: "200% 0" },
+        },
+      },
+      animation: {
+        "glow-pulse": "glow-pulse 2s ease-in-out infinite",
+        "skeleton-glow": "skeleton-glow 1.8s ease-in-out infinite",
+      },
     },
   },
   plugins: [],

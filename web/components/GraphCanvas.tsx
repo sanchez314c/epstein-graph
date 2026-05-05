@@ -117,7 +117,7 @@ export default function GraphCanvas({
           <div className="text-sm text-muted-foreground">Loading graph...</div>
         </div>
       )}
-      <div className="absolute bottom-4 left-4 z-20 rounded-lg border border-border bg-black/70 px-4 py-3 text-xs text-muted-foreground backdrop-blur-sm">
+      <div className="absolute bottom-4 left-4 z-20 rounded-lg border border-white/[0.06] bg-black/60 px-4 py-3 text-xs text-muted-foreground backdrop-blur-xl shadow-lg shadow-black/20">
         <div className="mb-1.5 font-medium text-foreground">Controls</div>
         <div className="space-y-0.5">
           <div><span className="font-mono text-teal-400">Left-click + drag</span> Rotate</div>

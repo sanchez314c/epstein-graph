@@ -68,7 +68,7 @@ export default function FilterPanel({
                 "flex items-center gap-1.5 rounded border px-2.5 py-1 text-xs transition-colors",
                 filters.types.includes(type.value)
                   ? "border-teal-500/30 bg-teal-400/10 text-teal-400"
-                  : "border-border text-muted-foreground hover:text-foreground"
+                  : "border-white/[0.08] text-muted-foreground hover:text-foreground"
               )}
             >
               <span
@@ -106,7 +106,7 @@ export default function FilterPanel({
                   ],
                 })
               }
-              className="rounded border border-border bg-card px-2 py-1 text-xs text-foreground"
+              className="rounded border border-white/[0.06] bg-white/[0.02] px-2 py-1 text-xs text-foreground focus-glow"
             />
             <span className="text-xs text-muted-foreground">to</span>
             <input
@@ -124,7 +124,7 @@ export default function FilterPanel({
                   ],
                 })
               }
-              className="rounded border border-border bg-card px-2 py-1 text-xs text-foreground"
+              className="rounded border border-white/[0.06] bg-white/[0.02] px-2 py-1 text-xs text-foreground focus-glow"
             />
           </div>
         </div>
@@ -152,7 +152,7 @@ export default function FilterPanel({
                   "rounded border px-2 py-0.5 text-[10px] transition-colors",
                   filters.edgeTypes.includes(type)
                     ? "border-teal-500/30 bg-teal-400/10 text-teal-400"
-                    : "border-border text-muted-foreground hover:text-foreground"
+                    : "border-white/[0.08] text-muted-foreground hover:text-foreground"
                 )}
               >
                 {type.replace(/_/g, " ")}
@@ -177,7 +177,7 @@ export default function FilterPanel({
                   "rounded border px-3 py-1 text-xs transition-colors",
                   filters.confidence === level.value
                     ? "border-teal-500/30 bg-teal-400/10 text-teal-400"
-                    : "border-border text-muted-foreground hover:text-foreground"
+                    : "border-white/[0.08] text-muted-foreground hover:text-foreground"
                 )}
               >
                 {level.label}
@@ -190,7 +190,7 @@ export default function FilterPanel({
       {/* Reset */}
       <button
         onClick={resetFilters}
-        className="w-full rounded border border-border px-3 py-2 text-xs text-muted-foreground transition-colors hover:border-teal-500/30 hover:text-foreground"
+        className="w-full rounded border border-white/[0.06] bg-white/[0.02] px-3 py-2 text-xs text-muted-foreground transition-all duration-200 hover:border-teal-400/20 hover:text-foreground hover:bg-white/[0.04]"
       >
         Reset Filters
       </button>

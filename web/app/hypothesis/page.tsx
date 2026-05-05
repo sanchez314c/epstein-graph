@@ -85,7 +85,7 @@ export default function HypothesisPage() {
       </p>
 
       {/* Entity Picker */}
-      <div className="mb-8 rounded-lg border border-border bg-card p-6">
+      <div className="mb-8 rounded-lg border border-white/[0.06] bg-white/[0.03] backdrop-blur-xl p-6">
         <h2 className="mb-3 text-sm font-semibold text-foreground">
           Select Entities ({hypothesisDraft.entities.length})
         </h2>
@@ -106,13 +106,13 @@ export default function HypothesisPage() {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search entities to add..."
-            className="flex-1 rounded-md border border-border bg-background px-3 py-2 text-sm text-foreground outline-none placeholder:text-muted-foreground focus:border-teal-500/50"
+            className="flex-1 rounded-md border border-white/[0.06] bg-white/[0.02] px-3 py-2 text-sm text-foreground outline-none placeholder:text-muted-foreground transition-all duration-200 focus:border-teal-400/40 focus:shadow-[0_0_15px_rgba(45,212,191,0.08)]"
           />
         </div>
 
         {/* Search results */}
         {searchQuery && searchResults && searchResults.length > 0 && (
-          <div className="mt-2 max-h-48 overflow-y-auto rounded border border-border bg-background">
+          <div className="mt-2 max-h-48 overflow-y-auto rounded border border-white/[0.06] bg-white/[0.02] backdrop-blur-xl">
             {searchResults
               .filter((e) => !hypothesisDraft.entities.includes(e.id))
               .slice(0, 8)
@@ -177,7 +177,7 @@ export default function HypothesisPage() {
           {hypotheses.map((h, i) => (
             <div
               key={i}
-              className="rounded-lg border border-border bg-card p-6"
+              className="rounded-lg border border-white/[0.06] bg-white/[0.03] backdrop-blur-xl p-6"
             >
               <AILabel type="hypothesis" reviewed={false} />
               <h3 className="mt-3 text-lg font-semibold text-foreground">
@@ -241,7 +241,7 @@ export default function HypothesisPage() {
               )}
 
               {h.falsifiable_test && (
-                <div className="mt-4 rounded border border-border bg-muted/30 p-3">
+                <div className="mt-4 rounded border border-white/[0.06] bg-white/[0.02] p-3">
                   <h4 className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
                     Falsifiable Test
                   </h4>

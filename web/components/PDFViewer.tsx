@@ -95,7 +95,7 @@ export default function PDFViewer({
   return (
     <div className={cn("flex flex-col h-full", className)}>
       {/* Controls */}
-      <div className="flex items-center justify-between border-b border-border px-4 py-2">
+      <div className="flex items-center justify-between border-b border-white/[0.06] px-4 py-2">
         <div className="flex items-center gap-2">
           <button
             onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
@@ -140,7 +140,7 @@ export default function PDFViewer({
 
         {/* Text fallback + entity chips */}
         {pageText && (
-          <div className="mt-4 rounded-lg border border-border bg-card p-4">
+          <div className="mt-4 rounded-lg border border-white/[0.06] bg-white/[0.03] backdrop-blur-xl p-4">
             <div className="mb-2 text-xs font-medium uppercase tracking-wide text-muted-foreground">
               Page Text
             </div>
@@ -153,7 +153,7 @@ export default function PDFViewer({
 
       {/* Entity chips on this page */}
       {entities.length > 0 && (
-        <div className="border-t border-border px-4 py-2">
+        <div className="border-t border-white/[0.06] px-4 py-2">
           <div className="flex flex-wrap gap-1">
             {entities.map((entity) => (
               <span

@@ -50,7 +50,7 @@ export default function EventPage() {
 
       {/* Description */}
       {event.description && (
-        <div className="mb-8 rounded-lg border border-border bg-card p-6">
+        <div className="mb-8 rounded-lg border border-white/[0.06] bg-white/[0.03] backdrop-blur-xl p-6">
           <p className="text-sm text-foreground leading-relaxed">
             {event.description}
           </p>
@@ -84,7 +84,7 @@ export default function EventPage() {
               {event.source_claims.map((claimId) => (
                 <div
                   key={claimId}
-                  className="rounded border border-border bg-card p-3"
+                  className="rounded border border-white/[0.06] bg-white/[0.03] p-3"
                 >
                   <span className="text-xs font-mono text-muted-foreground">
                     Claim: {claimId.slice(0, 8)}...
@@ -106,7 +106,7 @@ function ParticipantRow({ entityId }: { entityId: string }) {
 
   if (!entity) {
     return (
-      <div className="rounded border border-border bg-card p-3">
+      <div className="rounded border border-white/[0.06] bg-white/[0.03] p-3">
         <span className="text-xs text-muted-foreground">Loading...</span>
       </div>
     );
@@ -115,7 +115,7 @@ function ParticipantRow({ entityId }: { entityId: string }) {
   return (
     <Link
       href={`${entityTypePath(entity.type)}/${entity.slug}`}
-      className="block rounded border border-border bg-card p-3 transition-colors hover:border-teal-500/30"
+      className="block rounded border border-white/[0.06] bg-white/[0.03] p-3 transition-all duration-300 hover:border-teal-400/20 hover:bg-white/[0.05] hover:shadow-[0_0_15px_rgba(45,212,191,0.06)]"
     >
       <div className="text-sm font-medium text-foreground">
         {entity.canonical_name}

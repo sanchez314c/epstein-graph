@@ -82,7 +82,7 @@ function InsightTabContent({ type }: { type: string }) {
 
   if (!insights || insights.length === 0) {
     return (
-      <div className="rounded-lg border border-dashed border-border p-8 text-center text-sm text-muted-foreground">
+      <div className="rounded-lg border border-dashed border-white/[0.08] bg-white/[0.01] p-8 text-center text-sm text-muted-foreground">
         No insights of this type yet. They will populate as the AI pipeline runs.
       </div>
     );
@@ -93,7 +93,7 @@ function InsightTabContent({ type }: { type: string }) {
       {insights.map((insight) => (
         <div
           key={insight.id}
-          className="rounded-lg border border-border bg-card p-5"
+          className="rounded-lg border border-white/[0.06] bg-white/[0.03] backdrop-blur-xl p-5"
         >
           <div className="mb-3 flex items-start justify-between gap-4">
             <div className="flex-1">
@@ -141,7 +141,7 @@ function CommunitiesTab() {
 
   if (!communities || communities.length === 0) {
     return (
-      <div className="rounded-lg border border-dashed border-border p-8 text-center text-sm text-muted-foreground">
+      <div className="rounded-lg border border-dashed border-white/[0.08] bg-white/[0.01] p-8 text-center text-sm text-muted-foreground">
         No communities detected yet. Run the community detection pipeline.
       </div>
     );
@@ -152,7 +152,7 @@ function CommunitiesTab() {
       {communities.map((community) => (
         <div
           key={community.id}
-          className="rounded-lg border border-border bg-card p-5"
+          className="rounded-lg border border-white/[0.06] bg-white/[0.03] backdrop-blur-xl p-5"
         >
           <AILabel type="generated" reviewed={false} />
           <h3 className="mt-2 text-base font-semibold text-foreground">

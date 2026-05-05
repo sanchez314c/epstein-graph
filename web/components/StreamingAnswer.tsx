@@ -77,8 +77,8 @@ export default function StreamingAnswer({
   }
 
   return (
-    <div className={cn("rounded-lg border border-border bg-card", className)}>
-      <div className="border-b border-border px-4 py-3">
+    <div className={cn("rounded-lg border border-white/[0.06] bg-white/[0.03] backdrop-blur-xl", className)}>
+      <div className="border-b border-white/[0.06] px-4 py-3">
         <div className="flex items-center justify-between">
           <h3 className="text-sm font-medium text-foreground">{question}</h3>
           <AILabel type="generated" reviewed={false} />
@@ -116,7 +116,7 @@ export default function StreamingAnswer({
       </div>
 
       {citations.length > 0 && (
-        <div className="border-t border-border px-4 py-3">
+        <div className="border-t border-white/[0.06] px-4 py-3">
           <h4 className="mb-2 text-xs font-medium uppercase tracking-wide text-muted-foreground">
             Citations
           </h4>
@@ -125,7 +125,7 @@ export default function StreamingAnswer({
               <button
                 key={i}
                 onClick={() => onCitationClick?.(cite.doc_id, cite.page)}
-                className="block w-full rounded border border-border p-2 text-left text-xs text-muted-foreground transition-colors hover:border-teal-500/30 hover:text-foreground"
+                className="block w-full rounded border border-white/[0.06] bg-white/[0.02] p-2 text-left text-xs text-muted-foreground transition-all duration-200 hover:border-teal-400/20 hover:text-foreground"
               >
                 <span className="text-teal-400 font-mono">[{i + 1}]</span>{" "}
                 <span className="font-serif italic">&ldquo;{cite.quote}&rdquo;</span>

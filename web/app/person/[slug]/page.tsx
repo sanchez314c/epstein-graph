@@ -178,7 +178,7 @@ function OverviewTab({ entityId, entity }: { entityId: string; entity: { id: str
         ) : claims && claims.length > 0 ? (
           <div className="space-y-2">
             {claims.slice(0, 20).map((claim) => (
-              <div key={claim.id} className="rounded border border-border bg-card p-3">
+              <div key={claim.id} className="rounded border border-white/[0.06] bg-white/[0.03] p-3">
                 <div className="flex items-center gap-2 text-xs">
                   <span className="font-mono text-teal-400">{claim.predicate}</span>
                   {claim.event_date && (
@@ -222,7 +222,7 @@ function ConnectionsTab({ entityId }: { entityId: string }) {
         if (!other) return null;
 
         return (
-          <div key={edge.id} className="rounded border border-border bg-card p-4">
+          <div key={edge.id} className="rounded border border-white/[0.06] bg-white/[0.03] backdrop-blur-xl p-4">
             <div className="flex items-center justify-between">
               <Link
                 href={`${entityTypePath(other.type)}/${other.slug}`}
@@ -259,7 +259,7 @@ function TimelineTab({ entityId }: { entityId: string }) {
   }
 
   return (
-    <div className="relative ml-4 border-l border-border pl-6">
+    <div className="relative ml-4 border-l border-white/[0.08] pl-6">
       {events.map((event) => (
         <div key={event.id} className="relative mb-4">
           <div className="absolute -left-[29px] top-1 h-3 w-3 rounded-full border-2 border-teal-400 bg-background" />
@@ -297,7 +297,7 @@ function DocsTab({ entityId }: { entityId: string }) {
         <Link
           key={doc.id}
           href={`/doc/${doc.id}`}
-          className="block rounded border border-border bg-card p-4 transition-colors hover:border-teal-500/30"
+          className="block rounded border border-white/[0.06] bg-white/[0.03] backdrop-blur-xl p-4 transition-colors hover:border-teal-500/30"
         >
           <div className="text-sm font-medium text-foreground">{doc.title || "Untitled document"}</div>
           <div className="mt-1 flex items-center gap-3 text-xs text-muted-foreground">

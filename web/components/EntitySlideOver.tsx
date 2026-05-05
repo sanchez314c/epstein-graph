@@ -33,10 +33,10 @@ export default function EntitySlideOver({ entityId, onClose }: EntitySlideOverPr
   ] as const;
 
   return (
-    <div className="fixed inset-y-0 right-0 z-50 w-96 border-l border-border bg-background shadow-xl">
+    <div className="fixed inset-y-0 right-0 z-50 w-96 border-l border-white/[0.06] bg-background/80 backdrop-blur-2xl shadow-[−20px_0_60px_rgba(0,0,0,0.5)]">
       <div className="flex h-full flex-col">
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-border px-4 py-3">
+        <div className="flex items-center justify-between border-b border-white/[0.06] px-4 py-3">
           <h2 className="text-sm font-semibold text-foreground">
             {entity ? entity.canonical_name : "Loading..."}
           </h2>
@@ -49,7 +49,7 @@ export default function EntitySlideOver({ entityId, onClose }: EntitySlideOverPr
         </div>
 
         {/* Tabs */}
-        <div className="flex border-b border-border">
+        <div className="flex border-b border-white/[0.06]">
           {tabs.map((tab) => (
             <button
               key={tab.key}
@@ -96,7 +96,7 @@ export default function EntitySlideOver({ entityId, onClose }: EntitySlideOverPr
 
         {/* Footer */}
         {entity && (
-          <div className="border-t border-border px-4 py-3">
+          <div className="border-t border-white/[0.06] px-4 py-3">
             <Link
               href={`${entityTypePath(entity.type)}/${entity.slug}`}
               className="flex items-center justify-center gap-1 rounded bg-teal-400/10 px-3 py-2 text-sm font-medium text-teal-400 transition-colors hover:bg-teal-400/20"
@@ -168,7 +168,7 @@ function OverviewTab({ entity }: { entity: Entity }) {
       )}
 
       {entity.metadata?.named_in_docs && (
-        <div className="rounded border border-border bg-card p-3">
+        <div className="rounded border border-white/[0.06] bg-white/[0.03] p-3">
           <div className="flex items-center gap-2 text-xs">
             {entity.metadata.accused && (
               <span className="rounded bg-orange-600/20 border border-orange-500/30 px-2 py-0.5 text-orange-400">
@@ -214,7 +214,7 @@ function ConnectionsTab({
           <Link
             key={edge.id}
             href={`${entityTypePath(other.type)}/${other.slug}`}
-            className="block rounded border border-border bg-card p-3 transition-colors hover:border-teal-500/30"
+            className="block rounded border border-white/[0.06] bg-white/[0.03] p-3 transition-colors hover:border-teal-500/30"
           >
             <div className="flex items-center justify-between">
               <span className="text-sm font-medium text-foreground">
@@ -247,7 +247,7 @@ function TimelineTab({ events }: { events: { id: string; event_date: string; tit
         <Link
           key={event.id}
           href={`/event/${event.id}`}
-          className="block rounded border border-border bg-card p-3 transition-colors hover:border-teal-500/30"
+          className="block rounded border border-white/[0.06] bg-white/[0.03] p-3 transition-colors hover:border-teal-500/30"
         >
           <div className="text-xs text-teal-400 font-mono">{event.event_date}</div>
           <div className="mt-1 text-sm text-foreground">
@@ -269,7 +269,7 @@ function DocsTab({ documents }: { documents: { id: string; title: string | null;
         <Link
           key={doc.id}
           href={`/doc/${doc.id}`}
-          className="block rounded border border-border bg-card p-3 transition-colors hover:border-teal-500/30"
+          className="block rounded border border-white/[0.06] bg-white/[0.03] p-3 transition-colors hover:border-teal-500/30"
         >
           <div className="text-sm text-foreground">
             {doc.title || "Untitled document"}
