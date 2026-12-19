@@ -1,3 +1,6 @@
+> **IN PROGRESS. USE AT YOUR OWN RISK.**
+> This project is unfinished and changes without notice.
+
 # Epstein Graph
 
 Public-interest knowledge graph over every publicly-released Jeffrey Epstein document.

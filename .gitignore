@@ -49,3 +49,5 @@ Thumbs.db
 web/coverage/
 .coverage
 htmlcov/
+.env.*
+!.env.example
