@@ -4,9 +4,9 @@ After=network.target postgresql.service
 
 [Service]
 Type=simple
-WorkingDirectory=/home/user/RAID/Development/Projects/portfolio/00-WORKBENCH/epstein/epstein-graph
-EnvironmentFile=/home/user/RAID/Development/Projects/portfolio/00-WORKBENCH/epstein/epstein-graph/.env.local
-ExecStart=/home/user/RAID/Development/Projects/portfolio/00-WORKBENCH/epstein/epstein-graph/app_env/bin/python backend/workers/scheduler.py
+WorkingDirectory=/home/user/RAID/Development/Projects/portfolio/00-ICEBOX/epstein/epstein-graph
+EnvironmentFile=/home/user/RAID/Development/Projects/portfolio/00-ICEBOX/epstein/epstein-graph/.env.local
+ExecStart=/home/user/RAID/Development/Projects/portfolio/00-ICEBOX/epstein/epstein-graph/app_env/bin/python backend/workers/scheduler.py
 Restart=on-failure
 RestartSec=10
 

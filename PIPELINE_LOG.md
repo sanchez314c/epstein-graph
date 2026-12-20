@@ -54,16 +54,16 @@
 **Notes**: CLEAN. All 26 frontend endpoints wired to backend handlers. All 10 DB tables covered. Only unwired route is GET /api/health (infra endpoint, by design). Zero dead wires. Zero orphaned code. WIRE_AUDIT.md generated. 
 
 ## Step 9: /reporestyleneo
-**Plan**: 
-**Status**: PENDING
-**Duration**: 
-**Notes**: 
+**Plan**: Read all 14 pages, 13 custom components, 9 shadcn/ui components. Assess current state (already dark theme with teal accents at 70% compliance). Apply glass panel effects, glow borders, micro-interactions, enhanced transitions systematically.
+**Status**: DONE
+**Duration**: ~8 min
+**Notes**: 25 files changed (129 insertions, 75 deletions). Glass panel effects (backdrop-blur-xl, bg-white/[0.03], border-white/[0.06]) applied to: all card surfaces, NavBar, SearchBar, EntityCard, EntitySlideOver, FilterPanel sidebars, CitationFootnote popover, StreamingAnswer, PDFViewer, GraphCanvas controls. Hover glow (shadow-[0_0_20px_rgba(45,212,191,0.08)]), scale transforms (hover:scale-[1.01]), enhanced transitions (duration-300 ease-out) on all interactive elements. Added glass utility classes (glass-panel, glass-card, glow-teal, focus-glow) to globals.css. Custom animations (glow-pulse, skeleton-glow) in tailwind config. Selection color teal. All `bg-card` and `border-border` replaced with glass equivalents. TypeScript clean, 45/45 tests pass. 
 
 ## Step 10: /repocodereview
-**Plan**: 
-**Status**: PENDING
-**Duration**: 
-**Notes**: 
+**Plan**: Review all 88 changed files across 7 pipeline commits. Check stubs, debug statements, security patterns, dangerouslySetInnerHTML, eval/Function, hardcoded secrets, lint, type-check, tests.
+**Status**: DONE
+**Duration**: ~3 min
+**Notes**: CLEAN. No stubs/TODOs/placeholders. No console.log/debugger in app code (migration scripts have stderr progress, intentional). 4 dangerouslySetInnerHTML: all reviewed (timeline server-escaped, narratives/insights AI-generated with digit-only footnote regex). No eval/Function. No hardcoded secrets (all env vars). ESLint zero. Ruff clean. TypeScript clean. 45/45 tests pass. No issues found, no fixes needed. 
 
 ## Step 11: /repoship
 **Plan**: 

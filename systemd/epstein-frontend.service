@@ -4,8 +4,8 @@ After=network.target
 
 [Service]
 Type=simple
-WorkingDirectory=/home/user/RAID/Development/Projects/portfolio/00-WORKBENCH/epstein/epstein-graph/web
-EnvironmentFile=/home/user/RAID/Development/Projects/portfolio/00-WORKBENCH/epstein/epstein-graph/.env.local
+WorkingDirectory=/home/user/RAID/Development/Projects/portfolio/00-ICEBOX/epstein/epstein-graph/web
+EnvironmentFile=/home/user/RAID/Development/Projects/portfolio/00-ICEBOX/epstein/epstein-graph/.env.local
 ExecStart=/usr/bin/npm run dev -- --port 40926
 Restart=on-failure
 RestartSec=5
