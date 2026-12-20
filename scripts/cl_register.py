@@ -27,7 +27,7 @@ from playwright.async_api import async_playwright
 
 EMAIL = "jason@jasonpaulmichaels.co"
 USERNAME = "jasonpaulmichaels"
-PASSWORD = "REMOVED"
+PASSWORD = "REMOVED_SEE_SECRETS_ENV"
 FIRST_NAME = "Jason"
 LAST_NAME = "Michaels"
 
