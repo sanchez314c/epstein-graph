@@ -51,3 +51,9 @@ web/coverage/
 htmlcov/
 .env.*
 !.env.example
+
+# Local archives, state, and secrets
+.env.*.local
+*.db-wal
+*.db-shm
+*.sqlite3-journal
